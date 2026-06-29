@@ -1,3 +1,35 @@
 @import "tailwindcss";
 
 @config "../../tailwind.config.js";
+
+/* Mobile menu — CSS-only toggle via hidden checkbox */
+#mobile-menu-toggle {
+  display: none;
+}
+
+/* Hamburger/close icon swap */
+.hamburger-icon {
+  display: block;
+}
+.close-icon {
+  display: none;
+}
+
+/* When checkbox is checked, show mobile nav and swap icons */
+#mobile-menu-toggle:checked ~ header .mobile-nav {
+  display: block;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+#mobile-menu-toggle:checked ~ header .hamburger-icon {
+  display: none;
+}
+#mobile-menu-toggle:checked ~ header .close-icon {
+  display: block;
+}
+
+/* Default: mobile nav hidden */
+.mobile-nav {
+  display: none;
+}

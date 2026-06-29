@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import HomeContent from "@/components/HomeContent";
 
 export const metadata: Metadata = {
-  title: "Global Hospitality | Executive Search Firm for Hotels, Restaurants & More",
-  description: "Global Hospitality is a worldwide executive search firm specializing in hospitality recruitment for hotels, restaurants, spas, casinos, and more.",
-  keywords: "hospitality recruitment, executive search firm, hotel recruiting, restaurant executive search, casino staffing, senior living hiring",
+  title: "Executive Search for Luxury Hospitality | Global Hospitality",
+  description:
+    "Global Hospitality places senior executives across private clubs, hotels, resorts, and restaurants — no shortlists, only proven leaders. 30+ years experience, global network, 1-year guarantee.",
+  keywords:
+    "hospitality executive search, luxury hotel recruiters, private club search, restaurant executive placement, hospitality leadership, retained search firm, no shortlists",
   openGraph: {
-    title: "Global Hospitality | Executive Search & Recruitment",
-    description: "Global Hospitality specializes in recruiting leaders for the hospitality industry including hotels, restaurants, casinos, and more.",
+    title: "Executive Search for Luxury Hospitality | Global Hospitality",
+    description:
+      "No shortlists. Only proven leaders, ready to hire. Executive search for private clubs, hotels, resorts, and restaurants with a 1-year replacement guarantee.",
     url: "https://globalhospitality.com/",
     type: "website",
   },
