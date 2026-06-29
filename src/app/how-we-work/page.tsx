@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "How We Work | Global Hospitality Executive Search",
+  description:
+    "Discover how Global Hospitality conducts executive search and recruitment for hotels, resorts, restaurants, clubs, casinos, and more. Learn about our process and view open roles.",
+  keywords:
+    "hospitality executive search, global hospitality recruiters, hotel recruiter process, restaurant recruitment agency, casino talent placement, no candidate fees",
+  openGraph: {
+    title: "How We Work | Global Hospitality",
+    description:
+      "We recruit top hospitality talent globally—placing leaders in hotels, restaurants, and resorts. Learn how we work and view our featured roles.",
+    url: "https://globalhospitality.com/how-we-work",
+  },
+  alternates: { canonical: "https://globalhospitality.com/how-we-work" },
+};
+
+export default function HowWeWork() {
+  return (
+    <main className="bg-white text-gray-800 px-6 py-20 max-w-5xl mx-auto font-body">
+      <section aria-labelledby="how-we-work-heading">
+        <h1
+          id="how-we-work-heading"
+          className="text-4xl font-heading font-bold text-brand-primary mb-10 text-center"
+        >
+          What We Do
+        </h1>
+
+        <div className="text-lg leading-relaxed space-y-8">
+          <p>
+            Global Hospitality partners with hospitality organizations worldwide—including hotels,
+            resorts, spas, restaurants, private clubs, and casinos. Our experienced recruiters have
+            built a proprietary database of thousands of candidates and maintain strong
+            relationships within the global hospitality community.
+          </p>
+          <p>
+            Our mission is clear: to place the best executive and leadership talent where they can
+            make a measurable, lasting impact. We uphold the highest ethical standards and aim to
+            build long-term partnerships between professionals and world-class employers.
+          </p>
+          <p>
+            Our services are always retained by the client. As a candidate, you will never be asked
+            to pay a fee. Instead, you gain access to exclusive opportunities and expert guidance
+            from a global hospitality search partner.
+          </p>
+          <p>
+            Interested in how we conduct our searches or want to see available positions? Explore
+            our process and open roles using the links below.
+          </p>
+        </div>
+
+        <div className="flex justify-center gap-4 mt-12">
+          <Link
+            href="/proposal"
+            className="bg-brand-primary text-white px-6 py-3 rounded-full hover:bg-brand-primary/80 transition"
+          >
+            Learn About Our Search Process
+          </Link>
+          <Link
+            href="/positions-we-recruit"
+            className="border border-brand-primary text-brand-primary px-6 py-3 rounded-full hover:bg-brand-primary hover:text-white transition"
+          >
+            View Featured Opportunities
+          </Link>
+        </div>
+
+        <div className="mt-16 border-t pt-10 text-center">
+          <blockquote className="italic text-gray-600 max-w-3xl mx-auto">
+            &ldquo;I really appreciated working with Global Hospitality. The professionalism and
+            dedication to filling our vacant Executive Chef position by Brian was exceptional. He
+            worked very hard to find the right fit for our hotel and did an outstanding job. Our new
+            Executive Chef is exceeding all expectations.&rdquo;
+          </blockquote>
+          <p className="mt-4 font-medium">&ndash; Tony M.</p>
+        </div>
+      </section>
+    </main>
+  );
+}
