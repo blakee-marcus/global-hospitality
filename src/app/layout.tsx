@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Roboto_Slab, Open_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import NavBar from "@/components/NavBar";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import "./globals.css";
 
 const robotoSlab = Roboto_Slab({
@@ -146,6 +147,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        <ScrollToTop />
         <Analytics />
       </body>
     </html>
