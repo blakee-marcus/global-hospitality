@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 const testimonials = [
@@ -80,25 +81,44 @@ export const metadata: Metadata = {
 
 export default function Testimonials() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-5xl mx-auto font-body">
-      <section aria-labelledby="testimonials-heading">
-        <h1
-          id="testimonials-heading"
-          className="text-4xl font-heading font-bold text-brand-primary mb-10 text-center"
-        >
-          Client Testimonials
-        </h1>
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">Client Testimonials</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            What Our Clients Say
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
+            Real feedback from hospitality leaders who have trusted Global Hospitality with their executive search.
+          </p>
+        </div>
+      </section>
 
-        <div className="space-y-12">
+      {/* Testimonials */}
+      <section className="bg-white py-20 md:py-24 px-6" aria-labelledby="testimonials-heading">
+        <h2 id="testimonials-heading" className="sr-only">Testimonials</h2>
+        <div className="max-w-4xl mx-auto space-y-8">
           {testimonials.map(({ quote, author }, index) => (
             <div
               key={index}
-              className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition"
+              className="bg-white p-8 rounded-2xl shadow-card"
             >
-              <blockquote className="italic text-lg text-gray-700">&ldquo;{quote}&rdquo;</blockquote>
-              <p className="mt-4 text-right font-medium text-brand-primary">&ndash; {author}</p>
+              <blockquote className="text-lg text-neutral-800 leading-relaxed italic">&ldquo;{quote}&rdquo;</blockquote>
+              <p className="mt-4 &mdash; {author}</p>">&mdash; {author}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-brand-accent py-16 md:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-3xl font-heading font-semibold text-brand-dark mb-6">Ready to Work With Us?</h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/proposal" className="btn-primary">Start a Confidential Search</Link>
+            <Link href="/contact" className="btn-secondary">Contact Us</Link>
+          </div>
         </div>
       </section>
     </main>

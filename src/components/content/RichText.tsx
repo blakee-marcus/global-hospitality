@@ -3,7 +3,7 @@ import { type ReactNode } from "react";
 type RichTextProps = {
   children: ReactNode;
   className?: string;
-  prose?: boolean; // apply prose-like max-width
+  prose?: boolean;
   size?: "sm" | "base" | "lg";
 };
 
@@ -21,10 +21,10 @@ export function RichText({
   children,
   className = "",
   prose = true,
-  size = "base",
+  size = "lg",
 }: RichTextProps) {
   const proseClass = prose ? "max-w-4xl mx-auto" : "";
-  const sizeClass = sizeMap[size] ?? "text-base";
+  const sizeClass = sizeMap[size] ?? "text-lg";
 
   return (
     <div className={`space-y-6 leading-relaxed text-neutral-800 ${sizeClass} ${proseClass} ${className}`}>

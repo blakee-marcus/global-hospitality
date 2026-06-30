@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 const blogPosts = [
   {
@@ -77,61 +77,53 @@ export const metadata: Metadata = {
 
 export default function Blog() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-5xl mx-auto font-body">
-      <header className="text-center mb-10">
-        <h1 className="text-4xl font-serif font-bold text-brand mb-4">Global Hospitality Blog</h1>
-        <p className="text-lg text-gray-700">
-          Thought leadership, recruitment tips, and hiring insights for hospitality professionals.
-        </p>
-      </header>
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            Global Hospitality Blog
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
+            Thought leadership, recruitment tips, and hiring insights for hospitality professionals.
+          </p>
+        </div>
+      </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {blogPosts.map((post, index) => (
-          <article
-            key={index}
-            className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition"
-          >
-            <h2 className="text-xl font-semibold mb-2">{post.title}</h2>
-            {post.author && (
-              <p className="text-sm text-gray-600 mb-2 italic" aria-label="Author of the article">
-                {post.author}
-              </p>
-            )}
-            <p className="text-gray-700 text-sm mb-4">{post.excerpt}...</p>
-            <Link
-              href={post.path}
-              className="text-brand font-medium hover:underline"
-              aria-label={`Read full blog post: ${post.title}`}
+      {/* Blog Grid */}
+      <section className="bg-white py-20 md:py-24 px-6">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          {blogPosts.map((post, index) => (
+            <article
+              key={index}
+              className="bg-neutral-100 p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-200"
             >
-              Read More &raquo;
-            </Link>
-          </article>
-        ))}
+              <h2 className="text-xl font-heading font-semibold text-brand-dark mb-2">{post.title}</h2>
+              {post.author && (
+                <p className="text-sm text-gray-500 mb-2 italic">{post.author}</p>
+              )}
+              <p className="text-gray-700 text-sm mb-4 leading-relaxed">{post.excerpt}…</p>
+              <Link
+                href={post.path}
+                className="text-brand-dark font-medium hover:underline text-sm"
+                aria-label={`Read full blog post: ${post.title}`}
+              >
+                Read More →
+              </Link>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="mt-16 border-t pt-10 text-center">
-        <blockquote className="italic text-gray-600 max-w-3xl mx-auto">
-          &ldquo;Global Hospitality has been an excellent partner in building our management team. Working
-          with Brian Marcus made the process smooth and efficient, and ultimately, we got an
-          outstanding General Manager at a time when skilled talent was very difficult to find.&rdquo;
-        </blockquote>
-        <p className="mt-4 font-medium">&ndash; Gillian</p>
+      {/* CTA */}
+      <section className="bg-brand-accent py-16 md:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/proposal" className="btn-primary">Request for Proposal</Link>
+            <Link href="/contact" className="btn-secondary">Contact Us</Link>
+          </div>
+        </div>
       </section>
-
-      <div className="flex justify-center gap-4 mt-12">
-        <Link
-          href="/proposal"
-          className="bg-brand text-white px-6 py-3 rounded-full hover:bg-brand/80 transition"
-        >
-          Request for Proposal
-        </Link>
-        <Link
-          href="/contact"
-          className="border border-brand text-brand px-6 py-3 rounded-full hover:bg-brand hover:text-white transition"
-        >
-          Contact Us
-        </Link>
-      </div>
     </main>
   );
 }

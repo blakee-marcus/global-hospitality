@@ -4,7 +4,7 @@ type SectionProps = {
   children: ReactNode;
   className?: string;
   bg?: "white" | "accent" | "light" | "primary" | "gray-50";
-  py?: string; // e.g. "16", "20" — maps to py-16, py-20
+  py?: string;
   id?: string;
 };
 
@@ -19,7 +19,6 @@ const bgMap: Record<string, string> = {
 /**
  * Section — the fundamental page building block.
  * Provides consistent vertical padding, background, and max-width centering.
- * Wrap any content in a Section to get the standard vertical rhythm.
  */
 export function Section({
   children,

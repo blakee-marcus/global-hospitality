@@ -81,37 +81,52 @@ export const metadata: Metadata = {
 
 export default function AreaOfExpertise() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-6xl mx-auto font-body">
-      <h1 className="text-4xl font-serif font-bold text-brand-primary mb-12 text-center">
-        Areas of Expertise in Hospitality Recruitment
-      </h1>
-
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {areas.map(({ title, description, path }, index) => (
-          <article
-            key={index}
-            className="bg-gray-50 p-6 rounded-xl shadow-sm hover:shadow-md transition"
-          >
-            <h2 className="text-xl font-semibold mb-2">{title}</h2>
-            <p className="text-gray-700 text-sm leading-relaxed mb-3">{description}</p>
-            <Link
-              href={path}
-              className="text-brand-primary font-medium text-sm hover:underline"
-              aria-label={`Learn more about executive recruitment for ${title}`}
-            >
-              Learn more &raquo;
-            </Link>
-          </article>
-        ))}
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">What We Do</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            Areas of Expertise
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
+            Deep specialization across the hospitality sectors that demand proven leadership.
+          </p>
+        </div>
       </section>
 
-      <section className="mt-16 border-t pt-10 text-center">
-        <blockquote className="italic text-gray-600 max-w-3xl mx-auto text-lg leading-relaxed">
-          &ldquo;I LOVE Aimee! She and I think so much alike that I think we must be related. I dread it
-          when I will probably get that envelope telling me what a great time she has had working
-          for me BUT … time to move on. My first call will be to you for sure!&rdquo;
-        </blockquote>
-        <p className="mt-4 font-medium">&ndash; Shirlee G.</p>
+      {/* Areas Grid */}
+      <section className="bg-white py-20 md:py-24 px-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+          {areas.map(({ title, description, path }) => (
+            <article
+              key={path}
+              className="bg-neutral-100 p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-200"
+            >
+              <h2 className="text-xl font-heading font-semibold text-brand-dark mb-3">{title}</h2>
+              <p className="text-sm text-gray-600 leading-relaxed mb-4">{description}</p>
+              <Link
+                href={path}
+                className="text-brand-dark font-medium hover:underline text-sm"
+                aria-label={`Learn more about executive recruitment for ${title}`}
+              >
+                Learn More →
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonial */}
+      <section className="bg-gray-50 py-16 md:py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <blockquote className="text-xl md:text-2xl font-heading font-semibold text-neutral-900 leading-snug italic">
+            &ldquo;I LOVE Aimee! She and I think so much alike that I think we must be related. I dread it
+            when I will probably get that envelope telling me what a great time she has had working
+            for me BUT … time to move on. My first call will be to you for sure!&rdquo;
+          </blockquote>
+          <p className="mt-4 text-brand-dark font-medium">&mdash; Shirlee G.</p>
+        </div>
       </section>
     </main>
   );

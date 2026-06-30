@@ -1,5 +1,4 @@
 import { type ReactNode } from "react";
-import { motion } from "framer-motion";
 
 type HeroProps = {
   heading: string;
@@ -21,8 +20,7 @@ const bgMap: Record<string, string> = {
 
 /**
  * Hero — page-level heading block.
- * Used for homepage hero, industry page heroes, and any section that
- * introduces a page or major content area with a prominent heading.
+ * Clean, authoritative typography. No animations.
  */
 export function Hero({
   heading,
@@ -38,31 +36,23 @@ export function Hero({
   const centerClass = centered ? "text-center" : "";
 
   return (
-    <section className={`${bgClass} py-20 md:py-28 px-6 ${centerClass} ${className}`}>
+    <section className={`${bgClass} py-20 md:py-28 lg:py-32 px-6 ${centerClass} ${className}`}>
       <div className="max-w-4xl mx-auto">
         {tagline && (
-          <motion.p
-            className="uppercase tracking-widest text-sm text-brand-dark mb-3"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">
             {tagline}
-          </motion.p>
+          </p>
         )}
-        <motion.h1
-          className="text-4xl md:text-6xl font-heading font-bold text-brand-primary mb-6 leading-tight"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
           {heading}
-        </motion.h1>
+        </h1>
         {body && (
-          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800 mb-4">
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800 mb-6">
             {body}
           </p>
         )}
         {subheading && (
-          <p className="text-sm text-brand-dark font-medium mb-8">{subheading}</p>
+          <p className="text-sm text-brand-dark font-medium tracking-wide mb-8">{subheading}</p>
         )}
         {actions && <div className="flex justify-center gap-4 flex-wrap">{actions}</div>}
       </div>

@@ -11,22 +11,20 @@ type CTAProps = {
   className?: string;
 };
 
-const variantStyles: Record<string, { bg: string; text: string; border: string }> = {
+const variantStyles: Record<string, { bg: string; text: string }> = {
   light: {
-    bg: "bg-brand-light",
+    bg: "bg-brand-accent",
     text: "text-neutral-800",
-    border: "text-brand-primary",
   },
   primary: {
     bg: "bg-brand-primary",
     text: "text-white",
-    border: "border-white text-white hover:bg-white hover:text-brand-primary",
   },
 };
 
 /**
  * CTA — call-to-action section, typically the last section on a page.
- * Supports light (brand-light bg) and primary (brand-primary bg) variants.
+ * Supports light (brand-accent bg) and primary (brand-primary bg) variants.
  */
 export function CTA({
   heading,
@@ -41,28 +39,28 @@ export function CTA({
   const isPrimary = variant === "primary";
 
   return (
-    <section className={`${style.bg} py-16 px-6 text-center ${className}`}>
+    <section className={`${style.bg} py-20 md:py-24 px-6 text-center ${className}`}>
       <div className="max-w-3xl mx-auto">
         <h2
-          className={`text-3xl font-heading font-semibold mb-4 ${
-            isPrimary ? "text-white" : "text-brand-primary"
+          className={`text-3xl md:text-4xl font-heading font-semibold mb-4 ${
+            isPrimary ? "text-white" : "text-brand-dark"
           }`}
         >
           {heading}
         </h2>
         {body && (
-          <p className={`max-w-xl mx-auto mb-8 ${style.text}`}>{body}</p>
+          <p className={`max-w-xl mx-auto mb-8 text-lg leading-relaxed ${style.text}`}>{body}</p>
         )}
         {children}
         {(primaryAction || secondaryAction) && (
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             {primaryAction && (
               <Link
                 href={primaryAction.href}
-                className={`px-8 py-3 rounded-full text-lg font-medium transition ${
+                className={`px-8 py-3 rounded-full text-lg font-medium transition-colors duration-200 inline-flex items-center justify-center ${
                   isPrimary
                     ? "border-2 border-white text-white hover:bg-white hover:text-brand-primary"
-                    : "bg-brand-primary text-white hover:bg-brand-dark"
+                    : "btn-primary"
                 }`}
               >
                 {primaryAction.label}
@@ -71,10 +69,10 @@ export function CTA({
             {secondaryAction && (
               <Link
                 href={secondaryAction.href}
-                className={`px-6 py-3 rounded-full transition ${
+                className={`px-6 py-3 rounded-full transition-colors duration-200 inline-flex items-center justify-center ${
                   isPrimary
                     ? "border border-white text-white hover:bg-white hover:text-brand-primary"
-                    : "border border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white"
+                    : "border-2 border-brand-primary text-brand-dark hover:bg-brand-primary hover:text-white"
                 }`}
               >
                 {secondaryAction.label}

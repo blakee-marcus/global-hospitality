@@ -1,6 +1,5 @@
 import { type ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 
 type CardProps = {
   variant?: "default" | "process" | "industry" | "feature";
@@ -8,16 +7,16 @@ type CardProps = {
   description?: string;
   children?: ReactNode;
   href?: string;
-  stepNumber?: string; // for process variant
+  stepNumber?: string;
   className?: string;
 };
 
 const variantStyles: Record<string, string> = {
-  default: "bg-white p-6 rounded-2xl shadow-card",
-  process: "text-center",
+  default: "bg-white p-8 rounded-2xl shadow-card",
+  process: "text-center p-6",
   industry:
-    "bg-neutral-100 p-6 rounded-2xl shadow-card hover:shadow-md transition",
-  feature: "bg-white p-6 rounded-2xl shadow-card",
+    "bg-neutral-100 p-8 rounded-2xl shadow-card hover:shadow-card-hover transition-shadow duration-200",
+  feature: "bg-white p-8 rounded-2xl shadow-card",
 };
 
 /**
@@ -43,26 +42,23 @@ export function Card({
     return (
       <div className={`${style} ${className}`}>
         {stepNumber && (
-          <div className="w-12 h-12 rounded-full bg-brand-primary text-white flex items-center justify-center text-xl font-bold mx-auto mb-3">
+          <div className="w-14 h-14 rounded-full bg-brand-primary text-white flex items-center justify-center text-xl font-bold font-heading mx-auto mb-4">
             {stepNumber}
           </div>
         )}
-        <h3 className="font-bold text-brand-dark mb-1">{title}</h3>
+        <h3 className="text-lg font-heading font-semibold text-brand-dark mb-2">{title}</h3>
         {description && (
-          <p className="text-sm text-neutral-800">{description}</p>
+          <p className="text-sm text-neutral-800 leading-relaxed">{description}</p>
         )}
       </div>
     );
   }
 
-  // Industry variant: interactive card with link and hover
+  // Industry variant: card with link and hover
   if (variant === "industry") {
     return (
-      <motion.article
-        className={`${style} ${className}`}
-        whileHover={{ scale: 1.02 }}
-      >
-        <h3 className="text-lg font-bold text-brand-primary mb-2">{title}</h3>
+      <article className={`${style} ${className}`}>
+        <h3 className="text-lg font-heading font-semibold text-brand-dark mb-2">{title}</h3>
         {description && (
           <p className="text-sm text-gray-600 mb-4 leading-relaxed">{description}</p>
         )}
@@ -70,19 +66,19 @@ export function Card({
         {href && (
           <Link
             href={href}
-            className="text-brand-dark font-medium hover:underline text-sm"
+            className="text-brand-dark font-medium hover:underline text-sm mt-auto inline-block"
           >
             Learn More →
           </Link>
         )}
-      </motion.article>
+      </article>
     );
   }
 
   // Default / feature variant
   return (
     <div className={`${style} ${className}`}>
-      <h3 className="text-lg font-bold text-brand-primary mb-2">{title}</h3>
+      <h3 className="text-lg font-heading font-semibold text-brand-dark mb-2">{title}</h3>
       {description && (
         <p className="text-sm text-gray-600 leading-relaxed">{description}</p>
       )}

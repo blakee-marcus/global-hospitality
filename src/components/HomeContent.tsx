@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { Hero, Section, CTA } from "@/components/layout";
 import { RichText, Card, Grid, Callout } from "@/components/content";
@@ -81,20 +79,20 @@ export default function HomeContent() {
       {/* ===== HERO ===== */}
       <Hero
         heading="No Shortlists. Only Proven Leaders."
-        tagline="Executive Search for Luxury Hospitality"
+        tagline="Retained Executive Search for Hospitality"
         body="We place senior executives across private clubs, hotels, resorts, and restaurants — with the speed and precision that only comes from 30+ years of hospitality-specific expertise."
         subheading="30+ Years Experience · Global Network · 1-Year Replacement Guarantee"
         actions={
           <>
             <Link
               href="/proposal"
-              className="bg-brand-primary text-white px-8 py-3 rounded-full hover:bg-brand-dark transition text-lg font-medium"
+              className="btn-primary"
             >
               Start a Confidential Search
             </Link>
             <Link
               href="/about-us"
-              className="border border-brand-primary text-brand-primary px-6 py-3 rounded-full hover:bg-brand-primary hover:text-white transition"
+              className="btn-secondary"
             >
               Why Global Hospitality?
             </Link>
@@ -103,7 +101,7 @@ export default function HomeContent() {
       />
 
       {/* ===== PAIN POINT ===== */}
-      <Section bg="white" py="16">
+      <Section bg="white" py="20">
         <div className="max-w-3xl mx-auto text-center">
           <Callout
             variant="highlight"
@@ -115,7 +113,7 @@ export default function HomeContent() {
 
       {/* ===== WHY US / DIFFERENTIATORS ===== */}
       <Section bg="gray-50">
-        <h2 className="text-3xl font-heading font-semibold text-center mb-12 text-brand-primary">
+        <h2 className="text-3xl md:text-4xl font-heading font-semibold text-center mb-12 text-brand-dark">
           Why Global Hospitality?
         </h2>
         <Grid cols={4}>
@@ -124,7 +122,7 @@ export default function HomeContent() {
           ))}
         </Grid>
         <div className="text-center mt-10">
-          <Link href="/about-us" className="text-brand-primary font-medium hover:underline">
+          <Link href="/about-us" className="btn-ghost">
             Learn more about our team →
           </Link>
         </div>
@@ -132,7 +130,7 @@ export default function HomeContent() {
 
       {/* ===== INDUSTRIES ===== */}
       <Section bg="white">
-        <h2 className="text-3xl font-heading font-semibold text-center mb-4 text-brand-primary">
+        <h2 className="text-3xl md:text-4xl font-heading font-semibold text-center mb-4 text-brand-dark">
           Industries We Serve
         </h2>
         <p className="max-w-2xl mx-auto text-center text-gray-600 mb-12">
@@ -148,7 +146,7 @@ export default function HomeContent() {
       {/* ===== PROCESS ===== */}
       <Section bg="accent">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl font-heading font-semibold text-brand-primary mb-12">
+          <h2 className="text-3xl md:text-4xl font-heading font-semibold text-brand-dark mb-12">
             Our Process
           </h2>
           <Grid cols={4}>
@@ -156,11 +154,11 @@ export default function HomeContent() {
               <Card key={step} variant="process" title={title} description={desc} stepNumber={step} />
             ))}
           </Grid>
-          <p className="mt-8 text-sm text-brand-dark font-medium">
+          <p className="mt-8 text-sm text-brand-dark font-semibold tracking-wide uppercase">
             Backed by a 1-Year Replacement Guarantee
           </p>
           <div className="mt-6">
-            <Link href="/how-we-work" className="text-brand-primary font-medium hover:underline">
+            <Link href="/how-we-work" className="btn-ghost">
               See how we work →
             </Link>
           </div>
@@ -169,7 +167,7 @@ export default function HomeContent() {
 
       {/* ===== TESTIMONIALS ===== */}
       <Section bg="white">
-        <h2 className="text-3xl font-heading font-semibold text-center mb-12 text-brand-primary">
+        <h2 className="text-3xl md:text-4xl font-heading font-semibold text-center mb-12 text-brand-dark">
           What Our Clients Say
         </h2>
         <Grid cols={3}>
@@ -177,8 +175,8 @@ export default function HomeContent() {
             <Callout key={index} variant="testimonial" quote={quote} author={author} />
           ))}
         </Grid>
-        <div className="text-center mt-8">
-          <Link href="/gh-testimonials" className="text-brand-primary font-medium hover:underline">
+        <div className="text-center mt-10">
+          <Link href="/gh-testimonials" className="btn-ghost">
             Read more testimonials →
           </Link>
         </div>
@@ -190,12 +188,12 @@ export default function HomeContent() {
         heading="A Higher Standard of Accountability"
         body="Every search we conduct is backed by a 1-Year Replacement Guarantee."
       >
-        <p className="text-sm opacity-90 mb-8 text-white">
+        <p className="text-sm opacity-90 mb-8 text-white leading-relaxed">
           Demonstrates confidence in our process · Focused on long-term success, not just placement · Reduces client risk · Ensures alignment beyond the hire
         </p>
         <Link
           href="/guarantee"
-          className="border-2 border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-primary transition text-lg font-medium inline-block"
+          className="border-2 border-white text-white px-8 py-3 rounded-full hover:bg-white hover:text-brand-primary transition-colors duration-200 text-lg font-medium inline-block"
         >
           Learn About Our Guarantee
         </Link>

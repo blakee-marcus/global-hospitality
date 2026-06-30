@@ -29,32 +29,34 @@ export const metadata: Metadata = {
 
 export default function ConsultantProfiles() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-5xl mx-auto font-body">
-      <section aria-labelledby="consultants-heading">
-        <h1
-          id="consultants-heading"
-          className="text-4xl font-heading font-bold text-brand-primary mb-10 text-center"
-        >
-          Consultant Profiles
-        </h1>
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">Our Team</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            Consultant Profiles
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
+            Our understanding of your needs comes from inside the business. Global Hospitality
+            executive search consultants are seasoned professionals who began their hospitality
+            careers in operational roles such as general managers, food and beverage directors, chefs,
+            and other leadership positions. Many hold degrees from top hotel schools.
+          </p>
+        </div>
+      </section>
 
-        <p className="text-lg leading-relaxed mb-10 text-center max-w-3xl mx-auto">
-          Our understanding of your needs comes from inside the business. Global Hospitality
-          executive search consultants are seasoned professionals who began their hospitality
-          careers in operational roles such as general managers, food and beverage directors, chefs,
-          and other leadership positions. Many have earned degrees from top hotel schools. Each
-          brings deep, firsthand knowledge of the unique challenges and opportunities within the
-          hospitality industry.
-        </p>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
+      {/* Consultant Grid */}
+      <section className="bg-white py-20 md:py-24 px-6" aria-labelledby="consultants-heading">
+        <h2 id="consultants-heading" className="sr-only">Our Consultants</h2>
+        <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {consultants.map((name) => (
             <div
               key={name}
-              className="bg-neutral-100 p-6 rounded-xl shadow-card hover:shadow-md transition"
+              className="bg-neutral-100 p-6 rounded-2xl shadow-card text-center hover:shadow-card-hover transition-shadow duration-200"
             >
               <div
-                className="h-24 w-24 mx-auto rounded-full bg-brand-primary text-white flex items-center justify-center text-2xl font-bold"
+                className="h-20 w-20 mx-auto rounded-full bg-brand-primary text-white flex items-center justify-center text-xl font-heading font-bold"
                 aria-hidden="true"
               >
                 {name
@@ -62,34 +64,32 @@ export default function ConsultantProfiles() {
                   .map((word) => word[0])
                   .join("")}
               </div>
-              <p className="mt-4 font-medium text-lg">{name}</p>
+              <p className="mt-4 font-heading font-semibold text-lg text-neutral-800">{name}</p>
             </div>
           ))}
         </div>
+      </section>
 
-        <div className="mt-16 border-t pt-10 text-center">
-          <blockquote className="italic text-gray-600 max-w-3xl mx-auto">
+      {/* Testimonial */}
+      <section className="bg-gray-50 py-16 md:py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <blockquote className="text-xl md:text-2xl font-heading font-semibold text-neutral-900 leading-snug italic">
             &ldquo;Global Hospitality has been an excellent partner in building our management team.
             Working with Brian Marcus made the process smooth and efficient, and ultimately, we got
             an outstanding General Manager at a time when skilled talent was very difficult to
             find.&rdquo;
           </blockquote>
-          <p className="mt-4 font-medium">&ndash; Gillian</p>
+          <p className="mt-4 text-brand-dark font-medium">&mdash; Gillian</p>
         </div>
+      </section>
 
-        <div className="flex justify-center gap-4 mt-12">
-          <Link
-            href="/proposal"
-            className="bg-brand-primary text-white px-6 py-3 rounded-full hover:bg-brand-primary/80 transition"
-          >
-            Request for Proposal
-          </Link>
-          <Link
-            href="/contact"
-            className="border border-brand-primary text-brand-primary px-6 py-3 rounded-full hover:bg-brand-primary hover:text-white transition"
-          >
-            Contact Us
-          </Link>
+      {/* CTA */}
+      <section className="bg-brand-accent py-16 md:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/proposal" className="btn-primary">Request for Proposal</Link>
+            <Link href="/contact" className="btn-secondary">Contact Us</Link>
+          </div>
         </div>
       </section>
     </main>

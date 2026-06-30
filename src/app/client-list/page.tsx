@@ -1,88 +1,89 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 
 const clients = [
-  { name: "Four Seasons", domain: "fourseasons.com" },
-  { name: "Hilton", domain: "hilton.com" },
-  { name: "Marriott", domain: "marriott.com" },
-  { name: "Hyatt", domain: "hyatt.com" },
-  { name: "Harvard University", domain: "harvard.edu" },
-  { name: "Stanford University", domain: "stanford.edu" },
-  { name: "Mandarin Oriental", domain: "mandarinoriental.com" },
-  { name: "Fairmont Hotels", domain: "fairmont.com" },
-  { name: "Dorchester Collection", domain: "dorchestercollection.com" },
-  { name: "Langham Hotels", domain: "langhamhotels.com" },
-  { name: "Club Med", domain: "clubmed.us" },
-  { name: "Aman Resorts", domain: "amanresorts.com" },
-  { name: "Alaskan Dream Cruises", domain: "alaskandreamcruises.com" },
-  { name: "Andina Restaurant", domain: "andinarestaurant.com" },
-  { name: "Annandale Golf Club", domain: "annandalegolf.com" },
-  { name: "Arizona Biltmore", domain: "arizonabiltmore.com" },
-  { name: "Atlantific Hotels", domain: "atlific.com" },
-  { name: "Atlantis Bahamas", domain: "atlantisbahamas.com" },
-  { name: "Bahia Principe", domain: "bahia-principe.com" },
-  { name: "Bel-Air Bay Club", domain: "belairbayclub.com" },
-  { name: "Belcampo Belize", domain: "belcampobz.com" },
-  { name: "Bice San Diego", domain: "bicesandiego.com" },
-  { name: "Big Canyon Country Club", domain: "bigcanyoncc.org" },
-  { name: "CBS Corporation", domain: "cbscorporation.com" },
-  { name: "Calistoga Ranch", domain: "calistogaranch.aubergeresorts.com" },
-  { name: "Commerce Casino", domain: "commercecasino.com" },
-  { name: "Del Paso Country Club", domain: "delpasocc.org" },
-  { name: "Duke University", domain: "duke.edu" },
-  { name: "El Monte Sagrado", domain: "elmontesagrado.com" },
-  { name: "Emeril's Restaurants", domain: "emerilsrestaurants.com" },
-  { name: "Enchantment Resort", domain: "enchantmentresort.com" },
-  { name: "Etihad Airways", domain: "etihad.com" },
-  { name: "Glen Ivy Hot Springs", domain: "glenivy.com" },
-  { name: "Great Wolf Lodge", domain: "greatwolf.com" },
-  { name: "HCC Los Angeles", domain: "hcc-la.com" },
-  { name: "Half Moon", domain: "halfmoon.rockresorts.com" },
-  { name: "Hard Rock Hotel San Diego", domain: "hardrockhotelsd.com" },
-  { name: "Iowa State University", domain: "iastate.edu" },
-  { name: "La Quinta Resort", domain: "laquintaresort.com" },
-  { name: "La Tennis Club", domain: "latennisclub.com" },
-  { name: "Lawry's", domain: "lawrysonline.com" },
-  { name: "Los Poblanos", domain: "lospoblanos.com" },
-  { name: "Madison Club", domain: "madisonclubca.com" },
-  { name: "Maple Leafs", domain: "mapleleafs.nhl.com" },
-  { name: "Meadowood Napa Valley", domain: "meadowood.com" },
-  { name: "Millennium Hotels", domain: "millenniumhotels.com" },
-  { name: "Multnomah Athletic Club", domain: "themac.com" },
-  { name: "Ojai Valley Inn", domain: "ojairesort.com" },
-  { name: "Omni Hotels", domain: "omnihotels.com" },
-  { name: "Paradise Point Resort", domain: "paradisepoint.com" },
-  { name: "RIU Hotels", domain: "riu.com" },
-  { name: "Rational AG", domain: "rational-online.com" },
-  { name: "Riviera Country Club", domain: "therivieracountryclub.com" },
-  { name: "Rouge Tomate", domain: "rougetomate.com" },
-  { name: "San Ysidro Ranch", domain: "sanysidroranch.com" },
-  { name: "Sherwood Country Club", domain: "sherwoodcountryclub.com" },
-  { name: "Shore Lodge", domain: "shorelodge.com" },
-  { name: "Sofitel", domain: "sofitel.com" },
-  { name: "Squaw Creek Resort", domain: "squawcreek.com" },
-  { name: "Standard Hotels", domain: "standardhotels.com" },
-  { name: "Starwood Hotels", domain: "starwoodhotels.com" },
-  { name: "TAG Restaurant Group", domain: "tag-restaurant.com" },
-  { name: "The American Club Resort", domain: "americanclubresort.com" },
-  { name: "The Blennerhassett Hotel", domain: "theblennerhassett.com" },
-  { name: "The Capital Group", domain: "thecapitalgroup.com" },
-  { name: "The Hollywood Roosevelt", domain: "thehollywoodroosevelt.com" },
-  { name: "The Madison Club", domain: "madisonclubca.com" },
-  { name: "Toronto Blue Jays", domain: "toronto.bluejays.mlb.com" },
-  { name: "Turneffe Island Resort", domain: "turnefferesort.com" },
-  { name: "Universal Studios Hollywood", domain: "universalstudioshollywood.com" },
-  { name: "University of San Diego", domain: "sandiego.edu" },
-  { name: "University of West Georgia", domain: "westga.edu" },
-  { name: "Valley Hunt Club", domain: "valleyhuntclub.com" },
-  { name: "Wedgewood Weddings", domain: "wedgewoodweddings.com" },
-  { name: "Windjammer Landing", domain: "windjammer-landing.com" },
-  { name: "Yellowstone Club", domain: "yellowstoneclub.com" },
+  { name: "Four Seasons" },
+  { name: "Hilton" },
+  { name: "Marriott" },
+  { name: "Hyatt" },
+  { name: "Harvard University" },
+  { name: "Stanford University" },
+  { name: "Mandarin Oriental" },
+  { name: "Fairmont Hotels" },
+  { name: "Dorchester Collection" },
+  { name: "Langham Hotels" },
+  { name: "Club Med" },
+  { name: "Aman Resorts" },
+  { name: "Alaskan Dream Cruises" },
+  { name: "Andina Restaurant" },
+  { name: "Annandale Golf Club" },
+  { name: "Arizona Biltmore" },
+  { name: "Atlantific Hotels" },
+  { name: "Atlantis Bahamas" },
+  { name: "Bahia Principe" },
+  { name: "Bel-Air Bay Club" },
+  { name: "Belcampo Belize" },
+  { name: "Bice San Diego" },
+  { name: "Big Canyon Country Club" },
+  { name: "CBS Corporation" },
+  { name: "Calistoga Ranch" },
+  { name: "Commerce Casino" },
+  { name: "Del Paso Country Club" },
+  { name: "Duke University" },
+  { name: "El Monte Sagrado" },
+  { name: "Emeril's Restaurants" },
+  { name: "Enchantment Resort" },
+  { name: "Etihad Airways" },
+  { name: "Glen Ivy Hot Springs" },
+  { name: "Great Wolf Lodge" },
+  { name: "HCC Los Angeles" },
+  { name: "Half Moon" },
+  { name: "Hard Rock Hotel San Diego" },
+  { name: "Iowa State University" },
+  { name: "La Quinta Resort" },
+  { name: "La Tennis Club" },
+  { name: "Lawry's" },
+  { name: "Los Poblanos" },
+  { name: "Madison Club" },
+  { name: "Maple Leafs" },
+  { name: "Meadowood Napa Valley" },
+  { name: "Millennium Hotels" },
+  { name: "Multnomah Athletic Club" },
+  { name: "Ojai Valley Inn" },
+  { name: "Omni Hotels" },
+  { name: "Paradise Point Resort" },
+  { name: "RIU Hotels" },
+  { name: "Rational AG" },
+  { name: "Riviera Country Club" },
+  { name: "Rouge Tomate" },
+  { name: "San Ysidro Ranch" },
+  { name: "Sherwood Country Club" },
+  { name: "Shore Lodge" },
+  { name: "Sofitel" },
+  { name: "Squaw Creek Resort" },
+  { name: "Standard Hotels" },
+  { name: "Starwood Hotels" },
+  { name: "TAG Restaurant Group" },
+  { name: "The American Club Resort" },
+  { name: "The Blennerhassett Hotel" },
+  { name: "The Capital Group" },
+  { name: "The Hollywood Roosevelt" },
+  { name: "The Madison Club" },
+  { name: "Toronto Blue Jays" },
+  { name: "Turneffe Island Resort" },
+  { name: "Universal Studios Hollywood" },
+  { name: "University of San Diego" },
+  { name: "University of West Georgia" },
+  { name: "Valley Hunt Club" },
+  { name: "Wedgewood Weddings" },
+  { name: "Windjammer Landing" },
+  { name: "Yellowstone Club" },
 ];
 
 export const metadata: Metadata = {
   title: "Our Clients | Trusted Hospitality Recruiters | Global Hospitality",
   description:
-    "Explore the prestigious hotel brands, casinos, universities, and private clubs that trust Global Hospitality for executive search and hospitality recruitment services.",
+    "Explore the prestigious hotel brands, casinos, universities, and private clubs that trust Global Hospitality for retained executive search and hospitality recruitment services.",
   keywords:
     "hospitality recruitment clients, hotel executive search, casino staffing partners, university hospitality hiring, luxury hospitality clients",
   openGraph: {
@@ -96,62 +97,67 @@ export const metadata: Metadata = {
 
 export default function ClientList() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-6xl mx-auto font-body">
-      <section aria-labelledby="clients-header">
-        <header className="text-center mb-10">
-          <h1 id="clients-header" className="text-4xl font-serif font-bold text-brand-primary mb-6">
-            Our Clients
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">Our Clients</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            Trusted by the World&apos;s Best
           </h1>
-          <p className="text-lg leading-relaxed text-gray-700 max-w-3xl mx-auto">
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
             Global Hospitality is proud to partner with many of the world&apos;s most respected
-            organizations in the hospitality industry. Our clients include top-tier hotel brands,
-            luxury resorts, casinos, universities, private clubs, and food service operations across
-            the globe.
+            organizations in the hospitality industry — from luxury hotel brands and private clubs to universities and casinos.
           </p>
-        </header>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 items-center justify-center">
-          {clients.map((client, index) => (
+      {/* Client Grid */}
+      <section className="bg-white py-20 md:py-24 px-6" aria-labelledby="clients-header">
+        <h2 id="clients-header" className="sr-only">Client List</h2>
+        <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {clients.map((client) => (
             <article
-              key={index}
-              className="flex flex-col items-center text-center p-4"
+              key={client.name}
+              className="flex flex-col items-center text-center p-4 bg-neutral-100 rounded-xl hover:shadow-card-hover transition-shadow duration-200"
               aria-label={`Client: ${client.name}`}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`https://logo.clearbit.com/${client.domain}`}
-                alt={`${client.name} logo`}
-                className="h-20 object-contain grayscale hover:grayscale-0 transition duration-300"
-                loading="lazy"
-              />
-              <span className="mt-2 text-sm font-medium text-gray-700">{client.name}</span>
+              <div
+                className="h-14 w-14 rounded-full bg-brand-light flex items-center justify-center text-brand-dark font-heading font-bold text-lg"
+                aria-hidden="true"
+              >
+                {client.name
+                  .split(/\s+/)
+                  .map((w) => w[0])
+                  .join("")
+                  .slice(0, 2)}
+              </div>
+              <span className="mt-2 text-sm font-medium text-neutral-800">{client.name}</span>
             </article>
           ))}
         </div>
+      </section>
 
-        <div className="mt-16 border-t pt-10 text-center">
-          <blockquote className="italic text-gray-600 max-w-3xl mx-auto">
+      {/* Testimonial */}
+      <section className="bg-gray-50 py-16 md:py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <blockquote className="text-xl md:text-2xl font-heading font-semibold text-neutral-900 leading-snug italic">
             &ldquo;Thank you so much Terry – it was a pleasure to work with you again. I have always
             appreciated and admired the quality you bring in presenting candidates to us. With our
             growth, don&apos;t be surprised if I reach out to you for assistance again in the near
             future!&rdquo;
           </blockquote>
-          <p className="mt-4 font-medium">&ndash; Tracy W.</p>
+          <p className="mt-4 text-brand-dark font-medium">&mdash; Tracy W.</p>
         </div>
+      </section>
 
-        <div className="flex justify-center gap-4 mt-12">
-          <a
-            href="/proposal"
-            className="bg-brand-primary text-white px-6 py-3 rounded-full hover:bg-brand-primary/80 transition"
-          >
-            Request for Proposal
-          </a>
-          <a
-            href="/contact"
-            className="border border-brand-primary text-brand-primary px-6 py-3 rounded-full hover:bg-brand-primary hover:text-white transition"
-          >
-            Contact Us
-          </a>
+      {/* CTA */}
+      <section className="bg-brand-accent py-16 md:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/proposal" className="btn-primary">Request for Proposal</Link>
+            <Link href="/contact" className="btn-secondary">Contact Us</Link>
+          </div>
         </div>
       </section>
     </main>

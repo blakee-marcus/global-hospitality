@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import HomeContent from "@/components/HomeContent";
 
 export const metadata: Metadata = {
-  title: "Executive Search for Luxury Hospitality | Global Hospitality",
+  title: "Retained Executive Search for Hospitality | Global Hospitality",
   description:
-    "Global Hospitality places senior executives across private clubs, hotels, resorts, and restaurants — no shortlists, only proven leaders. 30+ years experience, global network, 1-year guarantee.",
+    "Global Hospitality — retained executive search for hospitality leadership. No shortlists, only proven leaders. Hotels, resorts, private clubs, restaurants. 30+ years, global network, 1-year guarantee.",
   keywords:
-    "hospitality executive search, luxury hotel recruiters, private club search, restaurant executive placement, hospitality leadership, retained search firm, no shortlists",
+    "retained executive search, hospitality executive search, luxury hotel recruiters, private club search, restaurant executive placement, hospitality leadership, retained search firm, no shortlists",
   openGraph: {
-    title: "Executive Search for Luxury Hospitality | Global Hospitality",
+    title: "Retained Executive Search for Hospitality | Global Hospitality",
     description:
-      "No shortlists. Only proven leaders, ready to hire. Executive search for private clubs, hotels, resorts, and restaurants with a 1-year replacement guarantee.",
+      "No shortlists. Only proven leaders, ready to hire. Retained executive search for private clubs, hotels, resorts, and restaurants with a 1-year replacement guarantee.",
     url: "https://globalhospitality.com/",
     type: "website",
   },

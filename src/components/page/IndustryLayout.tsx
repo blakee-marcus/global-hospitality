@@ -1,6 +1,5 @@
 import { type ReactNode } from "react";
-import { Hero } from "@/components/layout";
-import { CTA } from "@/components/layout";
+import { Hero, CTA } from "@/components/layout";
 
 type IndustryLayoutProps = {
   hero: {

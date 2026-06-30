@@ -2,34 +2,62 @@
 
 @config "../../tailwind.config.js";
 
-/* Mobile menu — CSS-only toggle via hidden checkbox */
-#mobile-menu-toggle {
-  display: none;
+/* Design system tokens */
+@layer base {
+  :root {
+    --color-brand-primary: #809a4b;
+    --color-brand-dark: #5a6d2c;
+    --color-brand-light: #cdd9ae;
+    --color-brand-accent: #f7f4ed;
+    --color-neutral-900: #1f1f1f;
+    --color-neutral-800: #3a3a3a;
+    --color-neutral-100: #f8f8f8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Focus styles for accessibility */
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
-/* Hamburger/close icon swap */
-.hamburger-icon {
-  display: block;
-}
-.close-icon {
-  display: none;
-}
+/* Button system */
+@layer components {
+  .btn-primary {
+    @apply bg-brand-primary text-white px-8 py-3 rounded-full font-medium text-base hover:bg-brand-dark transition-colors duration-200 inline-flex items-center justify-center;
+  }
 
-/* When checkbox is checked, show mobile nav and swap icons */
-#mobile-menu-toggle:checked ~ header .mobile-nav {
-  display: block;
-  max-height: 80vh;
-  overflow-y: auto;
-}
+  .btn-secondary {
+    @apply border-2 border-brand-primary text-brand-primary px-8 py-3 rounded-full font-medium text-base hover:bg-brand-primary hover:text-white transition-colors duration-200 inline-flex items-center justify-center;
+  }
 
-#mobile-menu-toggle:checked ~ header .hamburger-icon {
-  display: none;
-}
-#mobile-menu-toggle:checked ~ header .close-icon {
-  display: block;
-}
+  .btn-ghost {
+    @apply text-brand-primary font-medium hover:underline transition-colors duration-200;
+  }
 
-/* Default: mobile nav hidden */
-.mobile-nav {
-  display: none;
+  /* Section transitions */
+  .section-divider {
+    @apply border-t border-gray-200;
+  }
+
+  /* Form inputs (prepared for future forms) */
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-300 rounded-lg text-base font-body
+           focus:outline-none focus:ring-2 focus:ring-brand-primary focus:border-brand-primary
+           placeholder:text-gray-400;
+  }
+
+  .input-label {
+    @apply block text-sm font-medium text-neutral-800 mb-1;
+  }
 }

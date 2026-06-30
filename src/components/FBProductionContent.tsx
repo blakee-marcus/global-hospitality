@@ -1,5 +1,3 @@
-"use client";
-
 import { IndustryLayout } from "@/components/page";
 import { Section } from "@/components/layout";
 import { RichText } from "@/components/content";
@@ -10,6 +8,7 @@ export default function FBProductionContent() {
       hero={{
         heading: "Food & Beverage Production",
         body: "Global Hospitality connects food and beverage production companies with exceptional talent, ensuring seamless integration within the hospitality supply chain.",
+        tagline: "Executive Search",
       }}
       cta={{
         heading: "Seeking Top Talent in Food & Beverage Production?",
@@ -18,7 +17,7 @@ export default function FBProductionContent() {
         secondaryAction: { label: "Contact Us", href: "/contact" },
       }}
     >
-      <Section bg="white" py="16">
+      <Section bg="white" py="20">
         <RichText>
           <p>Food and beverage production companies that provide kitchen, bar, and retail stock for preparation and consumption are integral to the hospitality industry supply chain.</p>
           <p>Food and beverage production can be an attractive career move because the required skillsets may be transferable from other hospitality sectors or different industries altogether.</p>

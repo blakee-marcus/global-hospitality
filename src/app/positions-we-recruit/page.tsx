@@ -128,15 +128,15 @@ const jobCategories = [
 ];
 
 export const metadata: Metadata = {
-  title: "Hospitality Jobs We Recruit | Global Hospitality Executive Search",
+  title: "Hospitality Positions We Recruit | Global Hospitality Executive Search",
   description:
-    "Explore the hospitality management jobs Global Hospitality recruits for—from executive chef to general manager, hotel operations, finance, HR, marketing, and more.",
+    "Explore the hospitality management positions Global Hospitality recruits for — from C-suite to operations, culinary, F&B, HR, sales, and beyond.",
   keywords:
     "hospitality jobs, hospitality executive search, hotel general manager jobs, executive chef jobs, resort management careers, restaurant recruiter, casino hospitality careers",
   openGraph: {
     title: "Hospitality Positions We Recruit | Global Hospitality",
     description:
-      "View a comprehensive list of hospitality roles we specialize in recruiting—from C-suite to operations, culinary, F&B, HR, sales, and beyond.",
+      "View a comprehensive list of hospitality roles we specialize in recruiting — from C-suite to operations, culinary, F&B, HR, sales, and beyond.",
     url: "https://globalhospitality.com/job-search",
   },
   alternates: { canonical: "https://globalhospitality.com/job-search" },
@@ -144,68 +144,68 @@ export const metadata: Metadata = {
 
 export default function JobSearch() {
   return (
-    <main className="bg-white text-gray-800 px-6 py-20 max-w-6xl mx-auto font-body">
-      <section aria-labelledby="positions-heading">
-        <h1
-          id="positions-heading"
-          className="text-4xl font-heading font-bold text-brand-primary mb-10 text-center"
-        >
-          Positions We Recruit
-        </h1>
-
-        <div className="text-lg leading-relaxed space-y-6">
-          <p>
-            Global Hospitality is a specialized executive search firm focused solely on the
-            hospitality industry. From C-level executives to departmental directors, we recruit top
-            talent for hotels, resorts, clubs, restaurants, casinos, and more.
+    <main className="font-body text-neutral-800">
+      {/* Hero */}
+      <section className="bg-brand-accent py-20 md:py-28 px-6 text-center">
+        <div className="max-w-4xl mx-auto">
+          <p className="uppercase tracking-[0.2em] text-xs font-semibold text-brand-dark mb-4">What We Do</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-bold text-brand-dark mb-6 leading-[1.1]">
+            Positions We Recruit
+          </h1>
+          <p className="max-w-2xl mx-auto text-lg md:text-xl leading-relaxed text-neutral-800">
+            Global Hospitality is a retained executive search firm focused solely on the hospitality industry. From C-level executives to departmental directors, we recruit top talent for hotels, resorts, clubs, restaurants, casinos, and more.
           </p>
-          <p>
+        </div>
+      </section>
+
+      {/* Positions */}
+      <section className="bg-white py-20 md:py-24 px-6" aria-labelledby="positions-heading">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-lg leading-relaxed text-neutral-800 mb-4">
             With offices in Los Angeles and Toronto, we conduct confidential searches for a wide
             range of management and leadership roles. Many high-level positions are never publicly
             posted to ensure discretion.
           </p>
-          <p className="font-medium text-brand-primary">
+          <p className="text-brand-dark font-medium mb-10">
             The following list includes examples of positions we regularly recruit for:
           </p>
-        </div>
 
-        <div className="mt-10 space-y-10">
-          {jobCategories.map((cat, index) => (
-            <div key={index}>
-              <h2 className="text-2xl font-semibold text-brand-primary mb-2">{cat.title}</h2>
-              <ul className="list-disc list-inside text-sm text-gray-700 space-y-1">
-                {cat.roles.map((role, i) => (
-                  <li key={i}>{role}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="space-y-10">
+            {jobCategories.map((cat, index) => (
+              <div key={index}>
+                <h2 className="text-xl font-heading font-semibold text-brand-dark mb-3">{cat.title}</h2>
+                <ul className="list-disc list-inside text-sm text-gray-700 space-y-1 columns-1 sm:columns-2 gap-x-8">
+                  {cat.roles.map((role, i) => (
+                    <li key={i} className="break-inside-avoid">{role}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="mt-16 border-t pt-10 text-center">
-          <blockquote className="italic text-gray-600 max-w-3xl mx-auto">
+      {/* Testimonial */}
+      <section className="bg-gray-50 py-16 md:py-20 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <blockquote className="text-xl md:text-2xl font-heading font-semibold text-neutral-900 leading-snug italic">
             &ldquo;The Briars acquired an Executive Chef through Global Hospitality Search. It was
             necessary for their representatives to go and seek the appropriate candidate on our
             behalf. We have been most satisfied with the results. We would like to mention the
             transaction was handled with integrity and fairness, and we will certainly use this
             company&apos;s services in the future.&rdquo;
           </blockquote>
-          <p className="mt-4 font-medium">&ndash; Barbara S.</p>
+          <p className="mt-4 text-brand-dark font-medium">&mdash; Barbara S.</p>
         </div>
+      </section>
 
-        <div className="flex justify-center gap-4 mt-12">
-          <Link
-            href="/proposal"
-            className="bg-brand-primary text-white px-6 py-3 rounded-full hover:bg-brand-primary/80 transition"
-          >
-            Request for Proposal
-          </Link>
-          <Link
-            href="/contact"
-            className="border border-brand-primary text-brand-primary px-6 py-3 rounded-full hover:bg-brand-primary hover:text-white transition"
-          >
-            Contact Us
-          </Link>
+      {/* CTA */}
+      <section className="bg-brand-accent py-16 md:py-20 px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/proposal" className="btn-primary">Request for Proposal</Link>
+            <Link href="/contact" className="btn-secondary">Contact Us</Link>
+          </div>
         </div>
       </section>
     </main>
